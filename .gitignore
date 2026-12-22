@@ -1,0 +1,9 @@
+# Environment variables (NEVER push API keys)
+.env
+*.env
+
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+*.pyc

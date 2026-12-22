@@ -1,0 +1,25 @@
+
+# LangChain core
+langchain
+langchain-core
+langchain-community
+
+# Groq LLM integration
+langchain-groq
+groq
+
+# Vector database
+chromadb
+langchain-chroma
+
+# PDF processing
+pypdf
+
+# Tokenization
+tiktoken
+
+# Environment variables
+python-dotenv
+
+# Frontend
+streamlit

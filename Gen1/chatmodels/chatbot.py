@@ -32,8 +32,8 @@ SystemMessage(content="mode"),
 
 # here we created a loop so that it will act as a real chabot till i enter 0 to "break" stop it .
 print("---------------------- Welcome type 0 to exit the application --------------")
-while True:
 
+while True:
      prompt = input('You : ')
 
      # here to save the prompt to the messages list

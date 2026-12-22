@@ -15,7 +15,6 @@ model = init_chat_model (
    model_provider="google_genai",
 )
 
-
 # Schema for Ai -
 class Movie(BaseModel):
     title:str
@@ -26,7 +25,7 @@ class Movie(BaseModel):
     rating:Optional[float]
     summary:str
 
-# creating output parser
+# creating output parser - 
 parser = PydanticOutputParser(pydantic_object=Movie)
 
 prompt = ChatPromptTemplate.from_messages([
@@ -36,7 +35,7 @@ Extract movie information from the paragraph
 """),
 (
     "human","{paragraph}"
-)]
+)],
 )
 
 # Automated file reader
@@ -52,7 +51,6 @@ else:
     with open(file_path, "r", encoding="utf-8") as f:
         para = f.read()
 
-
 Final_Prompt = prompt.invoke(
     {
         "paragraph":para,
@@ -61,5 +59,6 @@ Final_Prompt = prompt.invoke(
 )
 
 response = model.invoke(Final_Prompt)
+movie_data = parser.parse(response.content)
 
-print(response.text)
+print(movie_data)

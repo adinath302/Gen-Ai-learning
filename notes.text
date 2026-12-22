@@ -63,7 +63,211 @@ The template can be formatted using either f-strings (default), jinja2, or musta
                                 }
                                 ```
                 So that we can create api of it and use in front-end as we want it
-                                
+
+to create a project - 
+    1 - first install uv - An extremely fast Python package and project manager, written in Rust.
+    2 - by using "conda deactivate" command to get into initial enviroment 
+    3 - then type "uv venv" command to create new venv virtual enviroment new  
+    4 - then we activate it by using Activate with: .venv\Scripts\activate (something like this will come after you create new venv virtual enviroment you have to run that file to activate it, how - just copy the whole thing ".venv\Scripts\activate" and past it in the terminal ) after the invirment is activated you can see though - this (.venv) PS C:\Code\Generative Ai\Gen2> .venv\Scripts\activate
+(Gen2) PS C:\Code\Generative Ai\Gen2>  here it changes from .venv to Gen2
+    5 - after that install langchain(by using uv)
+    6 - then we install models 
+        - we can use  a llm(model) in 2 ways locally(but is has a big size ) and though api(gemini , openai, claude, ollama , asure,etc ) (everytime we use api only) and to store the api we use ( .env file )
+    7 -  then you can gen the api key from the perticular website api docs 
+    8 - then store that api key with it's proper variable name in the .env file (you can get variable name from lanchain docs integrations )
+
+    9 - then take that api and search on chatgpt (without api key itself) -prompt - i am going to use all these api keys can you please provide me the requirement.txt file to use the model in generative ai 
+
+    10 - why this file - requirements.txt file lists all the external Python libraries and exact versions your code needs to run. Because GenAI tools evolve rapidly, this file acts as a blueprint to prevent your app from breaking across different computers or cloud servers
+
+    11 - create requirements.txt file and also install it - "uv/pip install -r requirements.txt"
+
+    12 - after this you can create a code to use this api keys for that you have to go to the langchain docs(langchain->models)
+
+
+- context window -
+            
+             when we are giving any question to the llm 
+
+             A context window is the maximum amount of information—measured in tokens (roughly words or word pieces)—that an AI model can hold in its working memory at one time while reading your input and generating a reply.
+
+
+
+- full RAG application development plan - 
+
+    - step 1 - user upload study material 
+
+        this is the row data 
+
+
+    - step 2 - Document Loading
+
+        The system loads documents using "document loaders" (which we can get using/in langchain libraries).
+        
+        Goal:
+        Convert raw files into document objects that can be processed.
+
+        you may clean the document as well
+    
+    - step 3 - Text Splitting (Chunking)
+
+        Documents are usually too large for LLM context windows.
+        So we split them into smaller chunks.
+
+        Chunking improves retrieval accuracy.
+
+        Chunk size: Smaller chunks (e.g., 200–500 tokens) make vector search pinpoint-accurate, while larger chunks (e.g., 800–1,200 tokens) preserve more surrounding explanation.
+
+        Chunk overlap: Repeating a small slice (usually 10–20% of the chunk size) between consecutive chunks so context isn't lost if an answer straddles a split boundary.
+
+        - 1 Common Chunking Strategies :
+
+                Fixed-size chunking: Cuts text every N characters or tokens (e.g., 500 tokens). Simple and fast, but can slice sentences or ideas right in the middle.
+
+                Recursive character splitting: Splits hierarchically—trying paragraphs (\n\n) first, then lines (\n), then sentences, then spaces—so natural boundaries stay intact. This is the standard go-to in LangChain (RecursiveCharacterTextSplitter).
+
+                Semantic / structure-aware chunking: Splits by Markdown headers, HTML sections, code functions, or meaning shifts (using embeddings) so each chunk represents one complete concept.
+
+
+    -step 4 - Embedding Generation
+
+        Embeddings are simply lists of numbers (vectors) that represent text so a computer can understand and compare it.
+
+        Because AI models can't read words the way humans do, they convert words, sentences, or whole chunks into coordinates in a mathematical space.
+
+        Each chunk is converted into a vector embedding.
+        Embedding models transform text into numerical vectors.
+
+        "Gradient Descent Optimization"
+
+        [0.23, -0.81, 0.44, ... ]
+
+        bese vectors represent semantic meaning.
+
+
+        Semantic Meaning (in simple words)? -
+
+            Semantic meaning is the actual idea or intent behind words—not the exact letters or spelling used.
+
+            Think of it like a map:
+
+            Words and sentences that mean similar things are placed close together on the map (their number lists are very similar).
+
+            Things that mean different things are placed far apart.
+
+            Simple Examples - 
+
+                Different words, same meaning (High similarity):
+
+                "How do I cancel my order?"
+
+                "I want to stop my purchase."
+
+                Even though they don't share the same key words, their embeddings will be very close together because their semantic meaning is the same.
+
+
+                Same word, different meaning (Context matters):
+
+                "I went to the bank to deposit cash."
+
+                "We sat on the river bank."
+
+                Because embedding models look at the whole sentence, these two get different number lists—one sits closer to finance/money, and the other sits closer to water/nature.
+
+
+            Why this matters for RAG:
+
+            If a user searches your docs for "cheap shipping", normal keyword search might miss a paragraph that only says "low-cost delivery".
+
+            With embeddings, the vector database compares the meaning and instantly finds the right chunk anyway.
+
+
+
+    - step 5 - Vector Database Storage
+
+            All embeddings are stored inside a vector database.
+            The vector database stores:
+            · embeddings
+            · original text chunks
+            · metadata
+
+    - step 6 - User Asks a Question
+
+            Now the student interacts with the system.
+
+
+    - step 7 - Query Embedding -
+
+            The question is also converted into an embedding.
+
+    - step 8 - Similarity Search -
+
+            The vector database performs semantic similarity search.
+            Goal:
+            Find chunks that are most relevant to the question.
+
+    - step 9 - Retriever Component
+
+            The retriever selects the top-k relevant chunks.
+            These chunks form the context.
+
+            it takes the chunk from the VD selected in step 8 and create a context in retriever component
+
+    - step 10 - LLM answers
+
+            Based on the context the LLM answers.
+
+-----------------------------------------------------------------------------------------------
+
+    - steps to start a project - 
+            - after creating a project folder 
+
+            stpe - 1 - install UV an venv 
+                    command  - UV venv 
+
+            step - 2 - Active it 
+                 for example  -  
+
+                            PS C:\Code\Generative Ai\RagProject> uv venv     - command to install 
+                            Using CPython 3.11.12
+                            Creating virtual environment at: .venv
+                            Activate with: .venv\Scripts\activate            - past this command to activate 
+                            PS C:\Code\Generative Ai\RagProject>  .venv\Scripts\activate
+                            (RagProject) PS C:\Code\Generative Ai\RagProject> 
+             
+            step - 3 - create .env file
+                     - get the api key from llm and past the api key in the .env file
+
+            step - 4 - create main.py file 
+                    - and past this command(terminal) to install dotenv
+                    and import dotenv in the main.py file to use all .env files
+                    command - UV pip install dotenv
+
+            step - 5 - create requirement.txt file
+                    - it tells what are the file lists all the external Python libraries and exact versions your Generative AI project needs to run
+
+                    - to create it first go to the chatgpt and tell it what project are you making and tell me create a requirement.txt file for men according to the project 
+
+            step - 6 - after creating and getting the data for the requirement.txt file 
+                     - just use this command inside your terminal to install all the libraries in your project  
+                     command  uv pip install -r requirements.txt \
+
+
+---------------------------------------------------------------------------------
+
+    Document Loader - 
+    
+        LangChain document loaders are integrations that ingest data from external sources—such as PDFs, web pages, databases, and cloud storage—and standardize them into Document objects for Retrieval-Augmented Generation (RAG) and LLM workflows.
+
+        Each resulting Document object contains two standardized attributes:
+        • page_content. A string containing the extracted text.
+        • metadata. A dictionary containing context like file paths, page numbers, or source URLs.
+
+        inside the document loader when you run a document loader it creates a list of documents
+
+        document - anytype of document you create it comes with multiple data of list like meta-Data and page-content inside a document list
+
+   
 
 timeframe : -
-03:23:00
+42:33

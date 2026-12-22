@@ -20,14 +20,12 @@ load_dotenv(ENV_PATH, override=True)
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "").strip()
 
-
 # Streamlit configuration
 st.set_page_config(
     page_title="CineSage AI",
     page_icon="🎬",
     layout="centered"
 )
-
 
 # Pydantic Schema
 class Movie(BaseModel):
