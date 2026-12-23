@@ -1,4 +1,4 @@
-# to load docs
+# To load docs
 from pathlib import Path
 from langchain_community.document_loaders import TextLoader
 

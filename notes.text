@@ -256,16 +256,18 @@ to create a project -
 ---------------------------------------------------------------------------------
 
     Document Loader - 
-    
+
         LangChain document loaders are integrations that ingest data from external sources—such as PDFs, web pages, databases, and cloud storage—and standardize them into Document objects for Retrieval-Augmented Generation (RAG) and LLM workflows.
 
         Each resulting Document object contains two standardized attributes:
         • page_content. A string containing the extracted text.
         • metadata. A dictionary containing context like file paths, page numbers, or source URLs.
 
-        inside the document loader when you run a document loader it creates a list of documents
+        inside the document loader when you run a do6cument loader it creates a list of documents it consists 2 things page content and metadata you can see how many document you have though "print(len(docs))" 
 
         document - anytype of document you create it comes with multiple data of list like meta-Data and page-content inside a document list
+
+        
 
    
 

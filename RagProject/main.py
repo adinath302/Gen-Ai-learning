@@ -1,6 +1,8 @@
 import os
 from dotenv import load_dotenv
-from langchain_community.document_loaders import TextLoader
+from langchain_community.document_loaders import PyPDFLoader
+# this to load text from notes.py
+# from langchain_community.document_loaders import TextLoader
 from pathlib import Path
 from langchain_core.prompts import ChatPromptTemplate
 
@@ -13,8 +15,10 @@ from langchain_groq import (
 load_dotenv()
 
 # document loader
-file_path = Path(__file__).parent / "document loaders/notes.txt"
-Filedata = TextLoader(str(file_path), encoding="utf-8")
+file_path = Path(__file__).parent / "document loaders/Elon.pdf"
+# file_path = Path(__file__).parent / "document loaders/notes.txt"
+Filedata = PyPDFLoader(str(file_path))
+# Filedata = TextLoader(str(file_path), encoding="utf-8")
 # create document object 
 docs = Filedata.load()
 
@@ -29,7 +33,7 @@ model = ChatGroq(
 )
 
 # takes the data page content and injects it into the {data} placeholder of your prompt template
-prompt = templete.format_messages(data=docs[0].page_content)
+prompt = templete.format_messages(data=docs[67].page_content)
 
 # invoke the model
 result = model.invoke(prompt)
