@@ -32,7 +32,7 @@ model = ChatGroq(
     model="openai/gpt-oss-120b", temperature=0.3, api_key=os.getenv("GROQ_API_KEY")
 )
 
-# takes the data page content and injects it into the {data} placeholder of your prompt template
+# takes the data page content and injects it into the {data} placeholder of your prompt template and here i only  passed the 67th page as a context to the llm to response
 prompt = templete.format_messages(data=docs[67].page_content)
 
 # invoke the model
