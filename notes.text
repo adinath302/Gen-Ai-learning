@@ -100,7 +100,7 @@ to create a project -
         this is the row data 
 
 
-    - step 2 - Document Loading
+    - step 2 - Document Loading/Loader
 
         The system loads documents using "document loaders" (which we can get using/in langchain libraries).
         
@@ -111,10 +111,42 @@ to create a project -
     
     - step 3 - Text Splitting (Chunking)
 
+        1. Most of the embedding models and language model have a context
+        window and they cannot take infinite tokens at the same time so for
+        that we have to use the text splitting.
+
         Documents are usually too large for LLM context windows.
         So we split them into smaller chunks.
 
         Chunking improves retrieval accuracy.
+
+        Benifits of chunking - 
+
+            1. Most of the embedding models and language model have a context
+            window and they cannot take infinite tokens at the same time so for
+            that we have to use the text splitting.
+        
+            2.  Better Retrieval in RAG
+            In Retrieval-Augmented Generation (RAG), we search through vector
+            embeddings.
+            If the document is too large:
+            · embeddings become less precise
+            Smaller chunks allow the system to retrieve only the most relevant piece
+            of information instead of the whole document.
+
+            3. More Accurate Embeddings (Semantic / structure-aware chunking)
+            Embeddings work best when the text represents one clear idea or topic.
+            If you embed very large text:
+            . multiple topics mix together
+            . semantic meaning becomes blurred
+            Chunking ensures each embedding represents a focused concept.
+
+            4. Faster Processing
+            Working with smaller chunks:
+            · speeds up embedding creation
+            . speeds up similarity search in vector databases (Chroma, Pinecone,
+            FAISS).
+            Large documents would make the pipeline slower and expensive.
 
         Chunk size: Smaller chunks (e.g., 200–500 tokens) make vector search pinpoint-accurate, while larger chunks (e.g., 800–1,200 tokens) preserve more surrounding explanation.
 
@@ -122,11 +154,33 @@ to create a project -
 
         - 1 Common Chunking Strategies :
 
-                Fixed-size chunking: Cuts text every N characters or tokens (e.g., 500 tokens). Simple and fast, but can slice sentences or ideas right in the middle.
+                1. Fixed-size chunking: Cuts text every N characters or tokens (e.g., 500 tokens). Simple and fast, but can slice sentences or ideas right in the middle.
 
-                Recursive character splitting: Splits hierarchically—trying paragraphs (\n\n) first, then lines (\n), then sentences, then spaces—so natural boundaries stay intact. This is the standard go-to in LangChain (RecursiveCharacterTextSplitter).
+                2. Recursive character splitting: Splits hierarchically—trying paragraphs (\n\n) first, then lines (\n), then sentences, then spaces—so natural boundaries stay intact. This is the standard go-to in LangChain (RecursiveCharacterTextSplitter).
 
-                Semantic / structure-aware chunking: Splits by Markdown headers, HTML sections, code functions, or meaning shifts (using embeddings) so each chunk represents one complete concept.
+                3. Semantic / structure-aware chunking: - 
+                
+                Uses an embedding model to measure the meaning of consecutive sentences and splits whenever the topic changes.
+
+                • How it works: Semantic / Meaning-Based Splitting divides a document into chunks
+
+                based on the meaning and structure of the text, rather than characters or tokens. The goal is to keep complete ideas together so that each chunk contains a coherent piece of information.
+
+                • LangChain Tools: SemanticChunker (in langchain-experimental)
+
+                • Best for: Long, unstructured transcripts, books, or essays where topics shift without clear headings—though it is slower and costs extra embedding API calls.
+
+                Splits by Markdown headers, HTML sections, code functions, or meaning shifts (using embeddings) so each chunk represents one complete concept.
+
+                4. Token Chunking: Slices text after a strict count of LLM tokens (words or sub-words used by AI models)—for example, cutting every 256 tokens.
+
+
+                5. Agentic / LLM-Based Chunking: 
+                Uses an LLM itself to read the text and decide where each self-contained idea begins and ends (often rewriting or summarizing each chunk with clean context).
+
+                • How it works: Prompts an LLM to group propositions or facts that belong together into standalone chunks.
+
+                • Best for: Complex, messy documents (like legal contracts or mixed financial reports) where accuracy is critical and higher LLM costs/latency are acceptable
 
 
     -step 4 - Embedding Generation
@@ -272,4 +326,4 @@ to create a project -
    
 
 timeframe : -
-42:33
+1:31:00
