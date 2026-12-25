@@ -245,6 +245,29 @@ to create a project -
             · original text chunks
             · metadata
 
+            how normal database find the embeddings  - 
+
+                    So you are working at 0(n) time complexity and you        are searching for 1 lakh time and then finding out and
+                    this dataset can become more big so they are not the
+                    reliable option for similarity searching.
+
+
+            Why Vector Database only - 
+                    Where as vector store use Approximate Nearest Neighbour
+                    algorithms like -
+                    1.HNSẀ
+                    2.IVF -
+                            IVF (Inverted File Index) - Lets say we divide our Database in 5 clusters
+                            using k-means or any other algo. so each will have 20000 embeddings and
+                            all of them have some sort of similarity.
+                    3.PQ
+
+                    and all of these are indexing techniques
+                    now we are not going to see all but lets see an example why these are fast.
+
+                    
+
+
     - step 6 - User Asks a Question
 
             Now the student interacts with the system.
@@ -262,12 +285,18 @@ to create a project -
 
     - step 9 - Retriever Component
 
+            It retrieves the most relevant chunks based on their similarity scores.
+
+            These retrieved chunks are then passed as contextual information along with the original user query to the LLM.
+
             The retriever selects the top-k relevant chunks.
             These chunks form the context.
 
-            it takes the chunk from the VD selected in step 8 and create a context in retriever component
+            it takes the chunk from the VD selected in "step 8" and create a context in retriever component
 
     - step 10 - LLM answers
+
+            Finally, the LLM uses this retrieved context to generate a more relevant, accurate, and context-aware response."
 
             Based on the context the LLM answers.
 
@@ -326,4 +355,4 @@ to create a project -
    
 
 timeframe : -
-1:31:00
+1:52:00
