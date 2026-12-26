@@ -18,6 +18,7 @@ from langchain_groq import (
 # by using this you can access all the .env file in this main.py file
 load_dotenv()
 
+
 # document loader
 file_path = Path(__file__).parent / "document loaders/Elon.pdf"
 # file_path = Path(__file__).parent / "document loaders/notes.txt"
